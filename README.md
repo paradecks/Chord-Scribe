@@ -2,36 +2,57 @@
 
 ChordScribe is an independent Creative Entire project: a guitar idea-capture and musical exploration workspace.
 
-## Current deployment
+## Live project structure
 
-- Repository: `paradecks/Chord-Scribe`
-- Entry point: root `index.html`
+- Product landing page: root `index.html`
+- Full recording application: `studio/index.html`
+- Studio PWA metadata: `studio/manifest.webmanifest`
+- Studio offline service worker: `studio/sw.js`
+- Studio icon: `studio/icons/chordscribe-icon.svg`
 - Intended domain: https://chordscribe.creativeentire.store/
-- Static HTML/CSS/JavaScript; no build command or backend required for the current prototype.
+- Static HTML/CSS/JavaScript; no build command, backend, paid API or external AI service required.
 
-## Included in the current version
+## Current capabilities
 
-- Product landing page and project overview
-- Browser microphone recording using MediaRecorder
+### Product site
+- Product introduction and feature overview
+- Quick browser recording/analysis preview
+- Product roadmap
+- Beta interest form
+
+### ChordScribe Studio
+- Browser microphone capture using MediaRecorder
+- Live waveform visualization and recording timer
 - In-browser playback and local audio download
-- Experimental whole-recording pitch-class energy analysis
-- Heuristic chord-shape candidates
-- Public beta interest form
+- Audio decoding and FFT-based pitch-class energy analysis
+- Heuristic ranking of major, minor, dominant 7, major 7, minor 7, sus2, sus4 and diminished chord candidates
+- Installable/offline-capable PWA shell
 
-## Important prototype limitations
+Audio recording and analysis are processed locally in the browser. The Studio does not upload recordings to a server.
 
-This is an early prototype, not a finished transcription engine. It does not yet identify a time-ordered chord progression, reliably detect tempo/rhythm, generate guitar tablature or staff notation, map notes to strings/frets, or export MIDI. Candidate chords are heuristics, not probabilities or confirmed results.
+## Important technical limits
 
-Audio for the demo is processed locally in the browser and is not uploaded by the recording/analysis feature. Microphone access requires HTTPS and user permission. Browser support depends on MediaRecorder and audio decoding support.
+ChordScribe Studio is an early analysis prototype, not a finished transcription engine. Chord candidates summarize the recording as a whole; they are not a time-ordered progression. Match scores are heuristic rankings, not calibrated probabilities. Strong harmonics, open-string resonance, tuning differences, room noise and overlapping notes can mislead pitch estimates.
+
+It does not yet generate reliable string-by-string tablature, note durations, standard staff notation, fretboard fingerings, MIDI or faithful guitar-performance resynthesis. Tempo is not currently calculated. These remain roadmap goals and require validation against real recordings.
+
+Microphone access requires HTTPS (or localhost), user permission and browser support for MediaRecorder and Web Audio decoding.
 
 ## Beta signup delivery
 
-The beta interest form currently posts to FormSubmit using the project inbox `paradecks@outlook.com`. FormSubmit is a third-party delivery provider. The first form submission may trigger an activation email to the inbox; confirm that activation before expecting subsequent submissions to arrive. Do not collect sensitive information in the form. If the form delivery provider is changed later, update the form action in `index.html` and this documentation.
+The beta interest form posts to FormSubmit using the project inbox `paradecks@outlook.com`. FormSubmit is a third-party delivery provider. The first submission may trigger an activation email to the inbox; confirm that activation before expecting subsequent submissions to arrive. Do not collect sensitive information in the form.
 
 ## Deploy
 
-Deploy the repository root as a static site through the existing Hostinger domain/subdomain deployment. No build step is needed. After deployment, verify the live page, HTTPS certificate, form delivery activation, microphone permission, recording, playback, analysis and download.
+Deploy the repository root as the static site document root through the existing Hostinger domain/subdomain setup. The full Studio is available at `/studio/`. No build step is needed.
+
+After deployment, verify:
+1. Landing page and Studio route load over HTTPS.
+2. Browser microphone permission, recording, waveform, playback and download work.
+3. Analysis completes for a short clean guitar recording.
+4. PWA manifest and service worker load without errors.
+5. Beta form delivery is activated and tested.
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for the proposed staged development plan. Roadmap items are goals, not claims of existing functionality.
+See [ROADMAP.md](ROADMAP.md). Roadmap items are planned goals, not claims of existing functionality.
