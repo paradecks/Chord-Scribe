@@ -1,0 +1,18 @@
+{
+  "name": "ChordScribe Guitar Capture Studio",
+  "short_name": "ChordScribe",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0f13",
+  "theme_color": "#111318",
+  "description": "Record acoustic guitar and explore likely notes and chords locally in your browser.",
+  "icons": [
+    {
+      "src": "icons/chordscribe-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
