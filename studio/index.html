@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="ChordScribe records acoustic guitar and analyzes likely notes and chords.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/chordscribe-icon.svg" type="image/svg+xml">
+  <title>ChordScribe — Guitar Capture Studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d0f13;--panel:#171a21;--panel2:#20242d;--line:#303642;--text:#f2f4f8;--muted:#a5adba;--accent:#f2a65a;--green:#8ed6ad;--red:#ff7b7b}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#20232c 0,#0d0f13 55%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:1050px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+    .brand{font-size:22px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--accent)} .tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:5px 9px;border-radius:999px}
+    h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);max-width:680px;margin:0 0 22px}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:linear-gradient(180deg,#1a1e26,#15181e);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 35px #0003}
+    .card h2{font-size:17px;margin:0 0 12px}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+    button{min-height:46px;border:0;border-radius:12px;padding:0 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--accent);color:#21170e}
+    button.secondary{background:#303641;color:var(--text);border:1px solid #454c59}button.danger{background:#572b30;color:#ffe6e6;border:1px solid #81434a}
+    button:disabled{opacity:.4;cursor:not-allowed}.status{color:var(--muted);font-size:13px;min-height:22px}.timer{font-variant-numeric:tabular-nums;font-size:34px;font-weight:750;letter-spacing:1px;margin:8px 0}
+    .wave{width:100%;height:120px;background:#101319;border:1px solid var(--line);border-radius:12px;display:block}
+    audio{width:100%;margin-top:12px} .hint{font-size:12px;color:var(--muted);margin-top:12px}
+    .result{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px}.metric strong{font-size:23px}
+    .progression{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chord{background:#2a303b;border:1px solid #424b5a;border-radius:10px;padding:8px 12px;font-weight:750}.notes{color:var(--muted);font-size:13px;white-space:pre-wrap}
+    .full{grid-column:1/-1}.footer{color:#858e9d;font-size:12px;margin-top:18px}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px 35px}.top{align-items:flex-start}.tag{max-width:130px;text-align:center}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="../" style="color:inherit;text-decoration:none">CHORD<span>SCRIBE</span></a><div class="tag">GUITAR CAPTURE STUDIO · v1.0</div></header>
+  <h1>Play first. Decode later.</h1>
+  <p class="hint"><a href="../" style="color:var(--accent)">← Back to ChordScribe</a></p>
+  <p class="sub">Capture a freestyle acoustic guitar session, replay it, and scan the recording for likely chord and pitch content. Your recording stays in this browser unless you download it.</p>
+  <main class="grid">
+    <section class="card">
+      <h2>01 / Recording studio</h2>
+      <div class="timer" id="timer">00:00</div>
+      <div class="status" id="status" role="status">Ready when you are. Allow microphone access to begin.</div>
+      <canvas class="wave" id="wave" width="900" height="160" aria-label="Live audio waveform"></canvas>
+      <div class="controls">
+        <button id="recordBtn">● Record</button>
+        <button class="secondary" id="stopBtn" disabled>Stop</button>
+        <button class="secondary" id="clearBtn" disabled>Clear take</button>
+      </div>
+      <audio id="player" controls></audio>
+      <div class="controls">
+        <button class="secondary" id="downloadBtn" disabled>Download recording</button>
+        <button id="analyzeBtn" disabled>Decode recording</button>
+      </div>
+      <p class="hint">Tip: place the phone 30–60 cm from the guitar, reduce background noise, and play a few seconds per chord for clearer results.</p>
+    </section>
+    <section class="card">
+      <h2>02 / First-pass analysis</h2>
+      <div class="result">
+        <div class="metric"><small>Estimated tempo</small><strong id="tempo">—</strong></div>
+        <div class="metric"><small>Strongest pitch-class peak</small><strong id="pitch">—</strong></div>
+        <div class="metric"><small>Detected notes</small><strong id="noteCount">—</strong></div>
+        <div class="metric"><small>Analysis quality</small><strong id="quality">—</strong></div>
+      </div>
+      <h2 style="margin-top:20px">Likely chord candidates</h2>
+      <div class="progression" id="chords"><span class="notes">Your chord candidates will appear here.</span></div>
+      <h2 style="margin-top:20px">Detected pitch classes</h2>
+      <div class="notes" id="pitchClasses">No analysis yet.</div>
+    </section>
+    <section class="card full">
+      <h2>03 / What this version can and cannot do</h2>
+      <p class="notes">This is a local, browser-based prototype. It records audio and uses frequency analysis to estimate pitch classes and rank basic chord candidates. It does not yet produce reliable string-by-string guitar tablature, note durations, staff notation, or a faithful guitar-performance resynthesis. Those require a more advanced polyphonic transcription engine and validation against real recordings.</p>
+      <p class="notes">For best results, analyze short, clean recordings with distinct chord changes. A full strummed mix can contain harmonics, open strings, ringing notes, and overlapping attacks that make automatic chord labels uncertain.</p>
+    </section>
+  </main>
+  <div class="footer">ChordScribe is an independent rebuild. No account, paid API, or external AI service is required for this first prototype.</div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const recordBtn=$('recordBtn'), stopBtn=$('stopBtn'), clearBtn=$('clearBtn'), analyzeBtn=$('analyzeBtn'), downloadBtn=$('downloadBtn');
+  let stream=null, recorder=null, chunks=[], blob=null, url=null, audioCtx=null, analyser=null, raf=0, startAt=0, elapsed=0, tick=null;
+  const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+  const canvas=$('wave'), ctx=canvas.getContext('2d');
+
+  function drawIdle(){ctx.fillStyle='#101319';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#303642';ctx.beginPath();ctx.moveTo(0,80);ctx.lineTo(900,80);ctx.stroke();}
+  drawIdle();
+  function timeFmt(s){const n=Math.max(0,Math.floor(s));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+  function setStatus(s){$('status').textContent=s}
+  async function setupAudio(){
+    if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('Microphone recording requires HTTPS or localhost and a browser that supports MediaRecorder.');
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const source=audioCtx.createMediaStreamSource(stream); analyser=audioCtx.createAnalyser(); analyser.fftSize=2048; source.connect(analyser);
+    visualise();
+  }
+  function visualise(){
+    if(!analyser)return;
+    const data=new Uint8Array(analyser.fftSize);
+    const loop=()=>{if(!analyser)return;analyser.getByteTimeDomainData(data);ctx.fillStyle='#101319';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.lineWidth=2;ctx.strokeStyle='#f2a65a';ctx.beginPath();for(let i=0;i<data.length;i++){const x=i/(data.length-1)*canvas.width,y=data[i]/255*canvas.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();raf=requestAnimationFrame(loop)};
+    cancelAnimationFrame(raf); loop();
+  }
+  function stopVisual(){cancelAnimationFrame(raf);analyser=null;drawIdle()}
+  recordBtn.addEventListener('click',async()=>{
+    try{
+      recordBtn.disabled=true;setStatus('Requesting microphone permission…');
+      await setupAudio();
+      const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported?.(t));
+      recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];
+      recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      recorder.onstop=()=>{
+        blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+        if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('player').src=url;
+        analyzeBtn.disabled=false;downloadBtn.disabled=false;clearBtn.disabled=false;recordBtn.disabled=false;
+        setStatus('Recording saved in this session. Replay it or decode it.');
+        if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}stopVisual();
+        if(audioCtx){audioCtx.close();audioCtx=null}
+      };
+      recorder.start(250);startAt=Date.now();elapsed=0;$('timer').textContent='00:00';
+      tick=setInterval(()=>{$('timer').textContent=timeFmt(elapsed+(Date.now()-startAt)/1000)},250);
+      stopBtn.disabled=false;clearBtn.disabled=true;analyzeBtn.disabled=true;downloadBtn.disabled=true;
+      setStatus('Recording… play naturally. Avoid touching the phone.');
+    }catch(e){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(audioCtx){await audioCtx.close().catch(()=>{});audioCtx=null}stopVisual();recordBtn.disabled=false;stopBtn.disabled=true;clearInterval(tick);setStatus(e.message||'Could not start microphone. Check browser permission and try again.')}
+  });
+  stopBtn.addEventListener('click',()=>{
+    if(recorder&&recorder.state!=='inactive'){recorder.stop();stopBtn.disabled=true;clearInterval(tick);elapsed=(Date.now()-startAt)/1000;$('timer').textContent=timeFmt(elapsed)}
+  });
+  clearBtn.addEventListener('click',()=>{
+    blob=null;if(url)URL.revokeObjectURL(url);url=null;$('player').removeAttribute('src');$('player').load();
+    analyzeBtn.disabled=true;downloadBtn.disabled=true;clearBtn.disabled=true;$('timer').textContent='00:00';
+    ['tempo','pitch','noteCount','quality'].forEach(id=>$(id).textContent='—');$('chords').innerHTML='<span class="notes">Your chord candidates will appear here.</span>';$('pitchClasses').textContent='No analysis yet.';setStatus('Take cleared. Ready for another recording.');drawIdle();
+  });
+  downloadBtn.addEventListener('click',()=>{if(!blob)return;const a=document.createElement('a');a.href=url;a.download='chordscribe-take.'+((blob.type.includes('mp4'))?'m4a':'webm');a.click()});
+
+  function decodeAudio(arrayBuffer){
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    return ac.decodeAudioData(arrayBuffer).then(buffer=>({channel:buffer.getChannelData(0),rate:buffer.sampleRate,duration:buffer.duration})).finally(()=>ac.close());
+  }
+  function fftReal(input){
+    const n=input.length, re=new Float64Array(n), im=new Float64Array(n);
+    for(let i=0;i<n;i++)re[i]=input[i];
+    let j=0;for(let i=0;i<n;i++){if(i<j){[re[i],re[j]]=[re[j],re[i]]}let m=n>>1;while(m>=1&&j>=m){j-=m;m>>=1}j+=m}
+    for(let len=2;len<=n;len<<=1){const ang=-2*Math.PI/len, wr0=Math.cos(ang),wi0=Math.sin(ang);for(let i=0;i<n;i+=len){let wr=1,wi=0;for(let k=0;k<len/2;k++){const a=i+k,b=a+len/2,tr=wr*re[b]-wi*im[b],ti=wr*im[b]+wi*re[b];re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti;const nr=wr*wr0-wi*wi0;wi=wr*wi0+wi*wr0;wr=nr}}}
+    return {re,im};
+  }
+  function hann(n){const a=new Float64Array(n);for(let i=0;i<n;i++)a[i]=.5*(1-Math.cos(2*Math.PI*i/(n-1)));return a}
+  function analyzeFrame(data,rate){
+    const n=4096, win=hann(n), start=Math.max(0,Math.floor((data.length-n)/2)), frame=new Float64Array(n);let rms=0;
+    for(let i=0;i<n;i++){const v=data[start+i]||0;frame[i]=v*win[i];rms+=v*v}
+    rms=Math.sqrt(rms/n);if(rms<.008)return null;
+    const {re,im}=fftReal(frame), bins=new Float64Array(n/2), minBin=Math.max(1,Math.floor(65*n/rate)), maxBin=Math.min(n/2-1,Math.ceil(1200*n/rate));
+    let max=0;
+    for(let k=minBin;k<=maxBin;k++){const mag=Math.hypot(re[k],im[k]);bins[k]=mag;if(mag>max)max=mag}
+    const energy=new Float64Array(12);let total=0, strongest=null;
+    for(let k=minBin;k<=maxBin;k++){const mag=bins[k];if(mag<max*.055)continue;const freq=k*rate/n;const midi=Math.round(69+12*Math.log2(freq/440));const pc=((midi%12)+12)%12;energy[pc]+=mag;total+=mag;if(!strongest||mag>strongest.mag)strongest={midi,mag}}
+    if(!total)return null;
+    // Normalize pitch-class energy to reduce loudness dependence.
+    for(let i=0;i<12;i++)energy[i]/=total;
+    return {energy,strongest,rms};
+  }
+  const chordTypes=[
+    {name:'',ints:[0,4,7],label:'major'},{name:'m',ints:[0,3,7],label:'minor'},
+    {name:'7',ints:[0,4,7,10],label:'dominant 7'},{name:'maj7',ints:[0,4,7,11],label:'major 7'},
+    {name:'m7',ints:[0,3,7,10],label:'minor 7'},{name:'sus2',ints:[0,2,7],label:'sus2'},
+    {name:'sus4',ints:[0,5,7],label:'sus4'},{name:'dim',ints:[0,3,6],label:'diminished'}
+  ];
+  function rankChords(avg){
+    const out=[];
+    for(let root=0;root<12;root++)for(const type of chordTypes){
+      const inSet=new Set(type.ints.map(x=>(root+x)%12));let score=0,inside=0,outside=0;
+      for(let p=0;p<12;p++){if(inSet.has(p)){score+=avg[p];inside+=avg[p]}else outside+=avg[p]}
+      score=score-.28*outside+(type.ints.length===3?.015:0);
+      out.push({name:names[root]+type.name,score,root,type});
+    }
+    return out.sort((a,b)=>b.score-a.score);
+  }
+  analyzeBtn.addEventListener('click',async()=>{
+    if(!blob)return;analyzeBtn.disabled=true;setStatus('Decoding audio and scanning for pitch content…');
+    try{
+      const decoded=await decodeAudio(await blob.arrayBuffer());const {channel,rate,duration}=decoded;
+      const frameSize=4096, hop=2048, aggregate=new Float64Array(12), frames=[];let strongest=null, active=0;
+      for(let pos=0;pos+frameSize<channel.length;pos+=hop){
+        const slice=channel.subarray(pos,pos+frameSize);const f=analyzeFrame(slice,rate);if(!f)continue;
+        active++;frames.push(f);for(let i=0;i<12;i++)aggregate[i]+=f.energy[i];
+        if(!strongest||f.strongest.mag>strongest.mag)strongest=f.strongest;
+      }
+      if(!active)throw new Error('No clear pitched audio found. Try a louder, cleaner recording.');
+      for(let i=0;i<12;i++)aggregate[i]/=active;
+      const ranked=rankChords(aggregate), top=ranked.slice(0,5);
+      const pitchNames=names.map((n,i)=>({n,v:aggregate[i]})).sort((a,b)=>b.v-a.v);
+      $('pitch').textContent=strongest?names[((strongest.midi%12)+12)%12]:'—';
+      $('noteCount').textContent=String(pitchNames.filter(x=>x.v>.045).length);
+      $('tempo').textContent='—';
+      $('quality').textContent=active>8?'Initial':'Low';
+      $('chords').innerHTML='';
+      top.slice(0,4).forEach(c=>{const el=document.createElement('span');el.className='chord';el.textContent=c.name+' · '+Math.round(Math.max(0,Math.min(1,c.score))*100)+' match';$('chords').appendChild(el)});
+      $('pitchClasses').textContent=pitchNames.filter(x=>x.v>.035).map(x=>x.n+'  '+(x.v*100).toFixed(1)+'%').join('   ·   ')+'\n\nTop chords are whole-recording candidates, not a time-ordered progression. Match scores are heuristic rankings, not probabilities.';
+      setStatus('Analysis complete. These are first-pass candidates; compare them against your recording by ear.');
+    }catch(e){setStatus(e.message||'Analysis failed. Try another recording.')}
+    finally{analyzeBtn.disabled=false}
+  });
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>setStatus('Studio is available; offline caching could not be enabled in this browser.')));
+})();
+</script>
+</body>
+</html>
