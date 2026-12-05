@@ -1,0 +1,73 @@
+# ChordScribe Product Roadmap
+
+This roadmap is a working direction for product discovery and development. Items below are planned goals unless explicitly marked as part of the current prototype. Priorities should be adjusted using guitarist beta feedback.
+
+## Stage 0 — Capture prototype (current)
+
+**Available now**
+- Static product landing page and interactive prototype.
+- Browser microphone capture, playback and audio download.
+- Experimental whole-take pitch-class energy analysis.
+- Heuristic chord-shape suggestions.
+- Beta interest form.
+
+**Known limits**
+- No time-ordered chord progression detection.
+- No reliable tempo or rhythm transcription.
+- No generated tablature, staff notation or fretboard fingering.
+- No MIDI export, cloud library or user accounts.
+- Chord suggestions are experimental candidates, not verified transcriptions.
+
+## Stage 1 — Reliable capture and project basics
+
+- Improve recording controls, input-device selection and error handling.
+- Support multiple takes and clear take naming.
+- Add waveform visualization and playback trimming.
+- Let users add timestamped notes and manually correct chord labels.
+- Test across desktop and mobile browsers.
+
+## Stage 2 — Chord progression intelligence
+
+- Analyze audio in short overlapping windows.
+- Detect likely chord changes and produce a time-ordered timeline.
+- Improve note/chord scoring with confidence and explainable alternatives.
+- Handle tuning, capo, noise, open strings and common guitar voicings more robustly.
+- Build a repeatable evaluation set from consented recordings and manually verified labels.
+
+## Stage 3 — Guitarist-focused workspace
+
+- Interactive chord diagrams and fretboard visualization.
+- Map detected notes to plausible strings and frets.
+- Estimate tempo, meter and rhythmic patterns.
+- Loop sections, slow playback and compare takes.
+- Export/share a readable chord sheet.
+
+## Stage 4 — Notation and interoperability
+
+- Explore tablature and standard staff notation generation.
+- Validate note durations and rhythmic notation against human-reviewed examples.
+- Investigate MIDI and MusicXML export where technically reliable.
+- Support project backups and version history.
+
+## Stage 5 — Guided creative workflow
+
+- Organize riffs, progressions, songs and alternate takes.
+- Search and revisit saved musical ideas.
+- Optional learning explanations for chord choices and harmonic relationships.
+- Collaboration and sharing features only after privacy, permissions and storage design are established.
+
+## Beta feedback priorities
+
+1. What instrument, tuning and playing style do testers use?
+2. Is the most valuable first outcome chord names, a progression timeline, tablature, notation, or simply reliable capture?
+3. How often do the current chord suggestions match what the player hears or knows they played?
+4. What recording environment and device are used?
+5. What would make the tool useful enough to return to every week?
+
+## Product principles
+
+- Be honest about confidence; never present a guess as a confirmed chord.
+- Keep the capture workflow fast and low-friction.
+- Preserve original recordings and user corrections.
+- Make privacy and audio handling clear.
+- Build with guitarist feedback and measurable accuracy tests, not feature count alone.
