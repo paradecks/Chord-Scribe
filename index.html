@@ -1,33 +1,201 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131c">
-<meta name="description" content="ChordScribe turns guitar ideas into something you can understand, revisit and develop. Try the recording prototype and join the beta.">
-<title>ChordScribe — Catch the idea. Find the music.</title>
-<style>
-:root{color-scheme:dark;--bg:#10131c;--panel:#191f2c;--panel2:#202a3a;--line:#30394b;--text:#f4f6fb;--muted:#a8b2c5;--accent:#ffb454;--green:#8ee0b2;--blue:#91b9ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -15%,#2b3c56 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}button,input,select,textarea{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid #ffffff18}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:850;letter-spacing:.1em}.brandmark{font-size:28px}.navlinks{display:flex;gap:20px;flex-wrap:wrap}.navlinks a{color:var(--muted);text-decoration:none;font-size:14px}.navlinks a:hover{color:var(--accent)}.hero{padding:86px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.055em;margin:14px 0 20px}.gradient{background:linear-gradient(90deg,#ffca83,#ff9d55 50%,#91b9ff);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:19px;color:var(--muted);max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 19px;border-radius:12px;background:var(--accent);color:#171717;text-decoration:none;font-weight:800;border:1px solid transparent;cursor:pointer}.btn.secondary{background:#303a4d;color:var(--text);border-color:#46536a}.hero-card,.card{background:linear-gradient(145deg,#1c2433,#171c28);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 55px #0004}.hero-card{transform:rotate(1.5deg)}.wave{height:120px;display:flex;align-items:center;justify-content:center;gap:6px}.wave i{display:block;width:7px;border-radius:8px;background:linear-gradient(#ffca83,#ff9d55);height:var(--h)}.hero-card strong{font-size:19px}.muted{color:var(--muted)}section{padding:66px 0;scroll-margin-top:20px}.section-head{max-width:700px;margin-bottom:28px}.section-head h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:8px 0 12px;letter-spacing:-.035em}.section-head p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature h3,.step h3{margin:8px 0}.feature p,.step p{color:var(--muted);margin:0}.icon{font-size:24px}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card h3{margin:0 0 8px}.status{display:flex;align-items:center;gap:10px;font-weight:700}.dot{width:10px;height:10px;border-radius:50%;background:#788397}.dot.live{background:#ff6262;box-shadow:0 0 0 5px #ff626222;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.45}}.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{min-height:46px;padding:0 16px;border:0;border-radius:11px;font-weight:750;cursor:pointer;background:var(--accent);color:#171717}button.secondary{background:#303a4d;color:var(--text)}button:disabled{opacity:.42;cursor:not-allowed}audio{width:100%;margin-top:14px}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.metric{background:#111722;border:1px solid var(--line);padding:13px;border-radius:12px;min-width:0}.metric span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.metric b{display:block;font-size:22px;color:var(--green);overflow-wrap:anywhere}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{border:1px solid #48546a;background:#202a3a;border-radius:999px;padding:6px 12px;font-weight:750}.notice{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted);font-size:13px}.roadmap{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.phase{border:1px solid var(--line);border-radius:16px;padding:20px;background:#171e2b}.phase small{color:var(--accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase}.phase ul{padding-left:20px;color:var(--muted);margin-bottom:0}.phase li{margin:6px 0}.tag{display:inline-block;border:1px solid #43516a;border-radius:999px;padding:3px 9px;font-size:11px;color:var(--blue);margin-left:6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:14px}input,select,textarea{width:100%;min-height:46px;padding:11px 12px;border:1px solid #46536a;border-radius:10px;background:#111722;color:var(--text)}textarea{min-height:110px;resize:vertical}.check{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:13px}.check input{width:18px;min-height:18px;margin-top:3px}.foot{border-top:1px solid #ffffff18;padding:26px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:var(--accent)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0}.hero-card{transform:none}.grid,.demo-grid,.roadmap{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:14px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.metric-grid{grid-template-columns:1fr 1fr 1fr}section{padding:48px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="ChordScribe records acoustic guitar and analyzes likely notes and chords.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>ChordScribe — Guitar Capture Studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d0f13;--panel:#171a21;--panel2:#20242d;--line:#303642;--text:#f2f4f8;--muted:#a5adba;--accent:#f2a65a;--green:#8ed6ad;--red:#ff7b7b}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#20232c 0,#0d0f13 55%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:1050px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+    .brand{font-size:22px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--accent)} .tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:5px 9px;border-radius:999px}
+    h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);max-width:680px;margin:0 0 22px}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:linear-gradient(180deg,#1a1e26,#15181e);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 35px #0003}
+    .card h2{font-size:17px;margin:0 0 12px}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+    button{min-height:46px;border:0;border-radius:12px;padding:0 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--accent);color:#21170e}
+    button.secondary{background:#303641;color:var(--text);border:1px solid #454c59}button.danger{background:#572b30;color:#ffe6e6;border:1px solid #81434a}
+    button:disabled{opacity:.4;cursor:not-allowed}.status{color:var(--muted);font-size:13px;min-height:22px}.timer{font-variant-numeric:tabular-nums;font-size:34px;font-weight:750;letter-spacing:1px;margin:8px 0}
+    .wave{width:100%;height:120px;background:#101319;border:1px solid var(--line);border-radius:12px;display:block}
+    audio{width:100%;margin-top:12px} .hint{font-size:12px;color:var(--muted);margin-top:12px}
+    .result{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px}.metric strong{font-size:23px}
+    .progression{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chord{background:#2a303b;border:1px solid #424b5a;border-radius:10px;padding:8px 12px;font-weight:750}.notes{color:var(--muted);font-size:13px;white-space:pre-wrap}
+    .full{grid-column:1/-1}.footer{color:#858e9d;font-size:12px;margin-top:18px}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px 35px}.top{align-items:flex-start}.tag{max-width:130px;text-align:center}.full{grid-column:auto}}
+  </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="nav" aria-label="Main navigation"><a class="brand" href="#top"><span class="brandmark">🎸</span><span>CHORDSCRIBE</span></a><div class="navlinks"><a href="#how">How it works</a><a href="#demo">Try the demo</a><a href="#roadmap">Roadmap</a><a href="#beta">Join beta</a></div></nav>
-<header class="hero" id="top"><div><div class="eyebrow">A new kind of guitar notebook</div><h1>Catch the idea.<br><span class="gradient">Find the music.</span></h1><p class="lead">That riff you played once. The chord change you almost remembered. ChordScribe is being built to help guitarists capture a musical idea, understand what's happening, and turn a passing moment into something they can build on.</p><div class="actions"><a class="btn" href="#demo">Try the prototype</a><a class="btn secondary" href="#beta">Become a beta tester</a></div><p class="muted" style="font-size:13px;margin-top:16px">Early prototype · Built for guitarists · Your demo recording stays in your browser</p></div><aside class="hero-card" aria-label="ChordScribe concept preview"><div class="eyebrow">From a moment to a method</div><div class="wave" aria-hidden="true"><i style="--h:18px"></i><i style="--h:72.66091436390201px"></i><i style="--h:97.9990171728293px"></i><i style="--h:83.82042654124535px"></i><i style="--h:44.75439169235869px"></i><i style="--h:27.265358777075814px"></i><i style="--h:39.18549160941127px"></i><i style="--h:27.054046285983688px"></i><i style="--h:25.822791960836156px"></i><i style="--h:25.074547897629575px"></i><i style="--h:36.39482148337661px"></i><i style="--h:71.66922611520991px"></i><i style="--h:89.9034594125006px"></i><i style="--h:72.06387595381992px"></i><i style="--h:21.947084961564133px"></i><i style="--h:70.67309755929409px"></i><i style="--h:102.5468291219797px"></i><i style="--h:93.58063978071212px"></i><i style="--h:53.05342270103535px"></i><i style="--h:27.693553530973592px"></i><i style="--h:50.667956271804485px"></i><i style="--h:44.74171286713201px"></i><i style="--h:24.839603821093153px"></i><i style="--h:21.10031758100769px"></i><i style="--h:28.527492415198093px"></i><i style="--h:57.79365677904746px"></i><i style="--h:78.58067323401991px"></i><i style="--h:68.68348384090584px"></i><i style="--h:25.403840443622123px"></i><i style="--h:66.43745213755383px"></i><i style="--h:103.40913437715614px"></i><i style="--h:100.38877098458377px"></i><i style="--h:60.70462453166662px"></i><i style="--h:26.515907251896706px"></i><i style="--h:59.81794229755878px"></i></div><strong>Record → Explore → Develop</strong><p class="muted">A creative workspace for the music you don't want to lose.</p></aside></header>
-<section id="how"><div class="section-head"><div class="eyebrow">The idea</div><h2>Your guitar ideas deserve more than a voice memo.</h2><p>ChordScribe aims to connect the simple act of recording with useful musical understanding. We're starting with capture and experimental harmonic analysis, then building toward a practical companion for learning, writing and arranging.</p></div><div class="grid"><article class="card feature"><div class="icon">🎙️</div><h3>Capture the moment</h3><p>Record a guitar phrase in your browser, play it back, and download the take to keep working with it.</p></article><article class="card feature"><div class="icon">🎼</div><h3>Explore the harmony</h3><p>Try an early pitch-class analysis that suggests possible chord shapes. Treat the results as clues, not confirmed transcription.</p></article><article class="card feature"><div class="icon">🧭</div><h3>Build the idea further</h3><p>The longer-term goal is a useful set of notes, chord timelines, rhythm clues, tablature and playback tools in one place.</p></article></div></section>
-<section id="demo"><div class="section-head"><div class="eyebrow">Playable prototype</div><h2>Give it a riff.</h2><p>Allow microphone access, record a short guitar idea, then run the experimental analysis. Use Chrome or Edge over HTTPS for best compatibility.</p></div><div class="demo-grid"><div class="card"><div class="status"><span id="dot" class="dot"></span><span id="status" role="status" aria-live="polite">Ready to record</span></div><div class="controls"><button id="record">● Start recording</button><button id="stop" class="secondary" disabled>■ Stop</button></div><audio id="player" controls hidden></audio><div class="controls"><button id="analyze" class="secondary" disabled>Analyze recording</button><button id="download" class="secondary" disabled>Download take</button></div><p class="notice">Microphone access requires your permission. The audio is analyzed locally in this browser and is not uploaded by this demo.</p></div><div class="card"><div class="eyebrow">Analysis preview</div><h3>Possible harmonic clues</h3><p class="muted" style="font-size:13px">This prototype estimates pitch-class energy across the entire recording. It does not yet identify a time-ordered chord progression.</p><div class="metric-grid"><div class="metric"><span>Take length</span><b id="duration">—</b></div><div class="metric"><span>Strongest pitch</span><b id="strongest">—</b></div><div class="metric"><span>Suggestions</span><b id="chordCount">—</b></div></div><div id="chords" class="chips"><span class="muted" style="font-size:13px">Record a take, then analyze it.</span></div><p id="analysisNote" class="notice">For best results, play one clear idea at a time in a quiet room. The suggestions are experimental and should be checked by ear.</p></div></div></section>
-<section id="roadmap"><div class="section-head"><div class="eyebrow">Where we're going</div><h2>A roadmap shaped with guitarists.</h2><p>These are development goals, not promises of features that already exist. Beta feedback will help us decide what to build first.</p></div><div class="roadmap"><article class="phase"><small>Now · Prototype</small><h3>Capture &amp; first analysis <span class="tag">In prototype</span></h3><ul><li>Browser microphone recording</li><li>Playback and audio download</li><li>Experimental pitch-class energy and chord-shape candidates</li></ul></article><article class="phase"><small>Next · Core intelligence</small><h3>Chord timelines</h3><ul><li>Detect chord changes over time</li><li>Improve note and chord confidence</li><li>Show a readable timeline with editable corrections</li></ul></article><article class="phase"><small>Then · Music workspace</small><h3>Make it playable</h3><ul><li>Guitar-friendly chord diagrams and fretboard mapping</li><li>Tempo and rhythm estimates</li><li>Loop, slow down and compare playback</li></ul></article><article class="phase"><small>Longer term · Export &amp; learning</small><h3>Take the idea further</h3><ul><li>Tablature and staff-notation experiments</li><li>Save projects, versions and notes</li><li>Export options such as MIDI or shareable project formats, subject to technical validation</li></ul></article></div></section>
-<section id="beta"><div class="section-head"><div class="eyebrow">Help shape ChordScribe</div><h2>Get in on the first notes.</h2><p>Join the beta interest list and tell us what would make this genuinely useful in your playing or writing. We'll use feedback to prioritize the roadmap.</p></div><div class="card"><form action="https://formsubmit.co/paradecks@outlook.com" method="POST"><input type="hidden" name="_subject" value="ChordScribe beta tester signup"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="formgrid"><div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div><div class="field"><label for="level">Your guitar experience</label><select id="level" name="experience" required><option value="">Choose one</option><option>Just starting</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Professional / working musician</option></select></div><div class="field"><label for="style">What do you play?</label><input id="style" name="guitar_style" placeholder="Acoustic, electric, fingerstyle, etc." maxlength="160"></div><div class="field full"><label for="interest">What would you most like ChordScribe to do?</label><textarea id="interest" name="goals_and_feedback" placeholder="Tell us about your workflow, a feature you need, or what frustrates you about capturing guitar ideas." maxlength="2000"></textarea></div><div class="field full"><label class="check"><input type="checkbox" name="consent" value="I agree to be contacted about ChordScribe beta testing" required><span>I agree to be contacted by email about ChordScribe beta testing and related product feedback. I can ask to stop at any time.</span></label></div><div class="field full"><button class="btn" type="submit">Request beta access</button><p class="muted" style="font-size:12px;margin:0">Submitting sends the details you enter to the ChordScribe project inbox via FormSubmit, a third-party form delivery service. Do not include sensitive information. The first submission may require inbox activation before delivery begins.</p></div></div></form></div></section>
-<footer class="foot"><span>© 2026 ChordScribe · An independent Creative Entire project</span><span>Built for the ideas worth keeping. <a href="https://creativeentire.store/">Creative Entire</a></span></footer>
+  <header class="top"><div class="brand">CHORD<span>SCRIBE</span></div><div class="tag">GUITAR CAPTURE STUDIO · v1.0</div></header>
+  <h1>Play first. Decode later.</h1>
+  <p class="sub">Capture a freestyle acoustic guitar session, replay it, and scan the recording for likely chord and pitch content. Your recording stays in this browser unless you download it.</p>
+  <main class="grid">
+    <section class="card">
+      <h2>01 / Recording studio</h2>
+      <div class="timer" id="timer">00:00</div>
+      <div class="status" id="status" role="status">Ready when you are. Allow microphone access to begin.</div>
+      <canvas class="wave" id="wave" width="900" height="160" aria-label="Live audio waveform"></canvas>
+      <div class="controls">
+        <button id="recordBtn">● Record</button>
+        <button class="secondary" id="stopBtn" disabled>Stop</button>
+        <button class="secondary" id="clearBtn" disabled>Clear take</button>
+      </div>
+      <audio id="player" controls></audio>
+      <div class="controls">
+        <button class="secondary" id="downloadBtn" disabled>Download recording</button>
+        <button id="analyzeBtn" disabled>Decode recording</button>
+      </div>
+      <p class="hint">Tip: place the phone 30–60 cm from the guitar, reduce background noise, and play a few seconds per chord for clearer results.</p>
+    </section>
+    <section class="card">
+      <h2>02 / First-pass analysis</h2>
+      <div class="result">
+        <div class="metric"><small>Estimated tempo</small><strong id="tempo">—</strong></div>
+        <div class="metric"><small>Strongest pitch</small><strong id="pitch">—</strong></div>
+        <div class="metric"><small>Detected notes</small><strong id="noteCount">—</strong></div>
+        <div class="metric"><small>Analysis quality</small><strong id="quality">—</strong></div>
+      </div>
+      <h2 style="margin-top:20px">Likely chord vocabulary</h2>
+      <div class="progression" id="chords"><span class="notes">Your chord candidates will appear here.</span></div>
+      <h2 style="margin-top:20px">Detected pitch classes</h2>
+      <div class="notes" id="pitchClasses">No analysis yet.</div>
+    </section>
+    <section class="card full">
+      <h2>03 / What this version can and cannot do</h2>
+      <p class="notes">This is a local, browser-based prototype. It records audio and uses frequency analysis to estimate pitch classes and rank basic chord candidates. It does not yet produce reliable string-by-string guitar tablature, note durations, staff notation, or a faithful guitar-performance resynthesis. Those require a more advanced polyphonic transcription engine and validation against real recordings.</p>
+      <p class="notes">For best results, analyze short, clean recordings with distinct chord changes. A full strummed mix can contain harmonics, open strings, ringing notes, and overlapping attacks that make automatic chord labels uncertain.</p>
+    </section>
+  </main>
+  <div class="footer">ChordScribe is an independent rebuild. No account, paid API, or external AI service is required for this first prototype.</div>
 </div>
 <script>
-(()=>{'use strict';const $=id=>document.getElementById(id),recordBtn=$('record'),stopBtn=$('stop'),analyzeBtn=$('analyze'),player=$('player'),downloadBtn=$('download');let stream=null,recorder=null,chunks=[],blob=null,url=null,started=0,duration=0;const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],templates={maj:[0,4,7],min:[0,3,7],dim:[0,3,6],sus2:[0,2,7],sus4:[0,5,7]};function status(t,live=false){$('status').textContent=t;$('dot').className=live?'dot live':'dot'}
-recordBtn.addEventListener('click',async()=>{try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('This browser does not support microphone recording. Try a current version of Chrome or Edge over HTTPS.');stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);player.src=url;player.hidden=false;downloadBtn.disabled=false;analyzeBtn.disabled=false;duration=(Date.now()-started)/1000;$('duration').textContent=duration.toFixed(1)+' s';status('Take saved in this browser');stream.getTracks().forEach(t=>t.stop())};recorder.start();started=Date.now();recordBtn.disabled=true;stopBtn.disabled=false;analyzeBtn.disabled=true;status('Recording — play your guitar',true)}catch(e){status(e.message);alert(e.message)}});
-stopBtn.addEventListener('click',()=>{if(recorder?.state==='recording'){recorder.stop();recordBtn.disabled=false;stopBtn.disabled=true}});
-downloadBtn.addEventListener('click',()=>{if(!blob)return;const a=document.createElement('a');a.href=url;a.download='chordscribe-take.'+(blob.type.includes('mp4')?'m4a':'webm');a.click()});
-analyzeBtn.addEventListener('click',async()=>{if(!blob)return;status('Analyzing audio…');try{const ctx=new(window.AudioContext||window.webkitAudioContext)(),data=await blob.arrayBuffer(),audio=await ctx.decodeAudioData(data),samples=audio.getChannelData(0),sampleRate=audio.sampleRate,size=4096,hop=2048,energy=new Float64Array(12);let frames=0;for(let start=0;start+size<samples.length;start+=hop){let rms=0;for(let i=0;i<size;i++){const v=samples[start+i];rms+=v*v}if(Math.sqrt(rms/size)<.008)continue;const mags=new Float64Array(size/2);for(let k=1;k<size/2;k++){let re=0,im=0;for(let n=0;n<size;n+=4){const w=.5-.5*Math.cos(2*Math.PI*n/(size-1)),a=2*Math.PI*k*n/size;re+=samples[start+n]*w*Math.cos(a);im-=samples[start+n]*w*Math.sin(a)}mags[k]=Math.hypot(re,im)}for(let k=2;k<size/2-1;k++){if(mags[k]>mags[k-1]&&mags[k]>=mags[k+1]){const hz=k*sampleRate/size;if(hz<65||hz>1400)continue;const midi=69+12*Math.log2(hz/440),pc=((Math.round(midi)%12)+12)%12;energy[pc]+=mags[k]/Math.sqrt(hz)}}frames++}await ctx.close();if(!frames)throw Error('Not enough clear guitar signal was detected. Try a louder, cleaner recording.');const ranked=Array.from(energy,(v,i)=>({i,score:v})).sort((a,b)=>b.score-a.score);$('strongest').textContent=names[ranked[0].i];const found=[];for(let root=0;root<12;root++)for(const[kind,ints]of Object.entries(templates)){const score=ints.reduce((s,n)=>s+energy[(root+n)%12],0)/ints.length;found.push({name:names[root]+({maj:'',min:'m',dim:'dim',sus2:'sus2',sus4:'sus4'}[kind]),score})}found.sort((a,b)=>b.score-a.score);const unique=[];for(const c of found){if(!unique.some(x=>x.name===c.name))unique.push(c);if(unique.length===5)break}$('chordCount').textContent=unique.length;$('chords').innerHTML=unique.map(c=>'<span class="chip">'+c.name+'</span>').join('');$('analysisNote').textContent='Experimental candidates only. Harmonics, open-string resonance, tuning, room noise and overlapping notes can mislead this estimate. Treat these as ideas to check by ear, not confirmed chords.';status('Analysis complete')}catch(e){status('Analysis could not complete');$('analysisNote').textContent=e.message}});
+(() => {
+  const $ = id => document.getElementById(id);
+  const recordBtn=$('recordBtn'), stopBtn=$('stopBtn'), clearBtn=$('clearBtn'), analyzeBtn=$('analyzeBtn'), downloadBtn=$('downloadBtn');
+  let stream=null, recorder=null, chunks=[], blob=null, url=null, audioCtx=null, analyser=null, raf=0, startAt=0, elapsed=0, tick=null, samples=[];
+  const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+  const canvas=$('wave'), ctx=canvas.getContext('2d');
+
+  function drawIdle(){ctx.fillStyle='#101319';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#303642';ctx.beginPath();ctx.moveTo(0,80);ctx.lineTo(900,80);ctx.stroke();}
+  drawIdle();
+  function timeFmt(s){const n=Math.max(0,Math.floor(s));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+  function setStatus(s){$('status').textContent=s}
+  async function setupAudio(){
+    if(!navigator.mediaDevices?.getUserMedia) throw new Error('Microphone capture requires HTTPS or localhost and a supported browser.');
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const source=audioCtx.createMediaStreamSource(stream); analyser=audioCtx.createAnalyser(); analyser.fftSize=2048; source.connect(analyser);
+    visualise();
+  }
+  function visualise(){
+    if(!analyser)return;
+    const data=new Uint8Array(analyser.fftSize);
+    const loop=()=>{if(!analyser)return;analyser.getByteTimeDomainData(data);ctx.fillStyle='#101319';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.lineWidth=2;ctx.strokeStyle='#f2a65a';ctx.beginPath();for(let i=0;i<data.length;i++){const x=i/(data.length-1)*canvas.width,y=data[i]/255*canvas.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();raf=requestAnimationFrame(loop)};
+    cancelAnimationFrame(raf); loop();
+  }
+  function stopVisual(){cancelAnimationFrame(raf);analyser=null;drawIdle()}
+  recordBtn.addEventListener('click',async()=>{
+    try{
+      recordBtn.disabled=true;setStatus('Requesting microphone permission…');
+      await setupAudio();
+      const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported?.(t));
+      recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];
+      recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      recorder.onstop=()=>{
+        blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+        if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('player').src=url;
+        analyzeBtn.disabled=false;downloadBtn.disabled=false;clearBtn.disabled=false;recordBtn.disabled=false;
+        setStatus('Recording saved in this session. Replay it or decode it.');
+        if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}stopVisual();
+        if(audioCtx){audioCtx.close();audioCtx=null}
+      };
+      recorder.start(250);startAt=Date.now();elapsed=0;$('timer').textContent='00:00';
+      tick=setInterval(()=>{$('timer').textContent=timeFmt(elapsed+(Date.now()-startAt)/1000)},250);
+      stopBtn.disabled=false;clearBtn.disabled=true;analyzeBtn.disabled=true;downloadBtn.disabled=true;
+      setStatus('Recording… play naturally. Avoid touching the phone.');
+    }catch(e){recordBtn.disabled=false;setStatus(e.message||'Could not start microphone. Check browser permission and try again.')}
+  });
+  stopBtn.addEventListener('click',()=>{
+    if(recorder&&recorder.state!=='inactive'){recorder.stop();stopBtn.disabled=true;clearInterval(tick);elapsed=(Date.now()-startAt)/1000;$('timer').textContent=timeFmt(elapsed)}
+  });
+  clearBtn.addEventListener('click',()=>{
+    blob=null;if(url)URL.revokeObjectURL(url);url=null;$('player').removeAttribute('src');$('player').load();
+    analyzeBtn.disabled=true;downloadBtn.disabled=true;clearBtn.disabled=true;$('timer').textContent='00:00';
+    ['tempo','pitch','noteCount','quality'].forEach(id=>$(id).textContent='—');$('chords').innerHTML='<span class="notes">Your chord candidates will appear here.</span>';$('pitchClasses').textContent='No analysis yet.';setStatus('Take cleared. Ready for another recording.');drawIdle();
+  });
+  downloadBtn.addEventListener('click',()=>{if(!blob)return;const a=document.createElement('a');a.href=url;a.download='chordscribe-take.'+((blob.type.includes('mp4'))?'m4a':'webm');a.click()});
+
+  function decodeAudio(arrayBuffer){
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    return ac.decodeAudioData(arrayBuffer).then(buffer=>{const channel=buffer.getChannelData(0);const rate=buffer.sampleRate;ac.close();return {channel,rate,duration:buffer.duration}});
+  }
+  function fftReal(input){
+    const n=input.length, re=new Float64Array(n), im=new Float64Array(n);
+    for(let i=0;i<n;i++)re[i]=input[i];
+    let j=0;for(let i=0;i<n;i++){if(i<j){[re[i],re[j]]=[re[j],re[i]]}[...[]];let m=n>>1;while(m>=1&&j>=m){j-=m;m>>=1}j+=m}
+    for(let len=2;len<=n;len<<=1){const ang=-2*Math.PI/len, wr0=Math.cos(ang),wi0=Math.sin(ang);for(let i=0;i<n;i+=len){let wr=1,wi=0;for(let k=0;k<len/2;k++){const a=i+k,b=a+len/2,tr=wr*re[b]-wi*im[b],ti=wr*im[b]+wi*re[b];re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti;const nr=wr*wr0-wi*wi0;wi=wr*wi0+wi*wr0;wr=nr}}}
+    return {re,im};
+  }
+  function hann(n){const a=new Float64Array(n);for(let i=0;i<n;i++)a[i]=.5*(1-Math.cos(2*Math.PI*i/(n-1)));return a}
+  function analyzeFrame(data,rate){
+    const n=4096, win=hann(n), start=Math.max(0,Math.floor((data.length-n)/2)), frame=new Float64Array(n);let rms=0;
+    for(let i=0;i<n;i++){const v=data[start+i]||0;frame[i]=v*win[i];rms+=v*v}
+    rms=Math.sqrt(rms/n);if(rms<.008)return null;
+    const {re,im}=fftReal(frame), bins=new Float64Array(n/2), minBin=Math.max(1,Math.floor(65*n/rate)), maxBin=Math.min(n/2-1,Math.ceil(1200*n/rate));
+    let max=0;
+    for(let k=minBin;k<=maxBin;k++){const mag=Math.hypot(re[k],im[k]);bins[k]=mag;if(mag>max)max=mag}
+    const energy=new Float64Array(12);let total=0, strongest=null;
+    for(let k=minBin;k<=maxBin;k++){const mag=bins[k];if(mag<max*.055)continue;const freq=k*rate/n;const midi=Math.round(69+12*Math.log2(freq/440));const pc=((midi%12)+12)%12;energy[pc]+=mag;total+=mag;if(!strongest||mag>strongest.mag)strongest={midi,mag}}
+    if(!total)return null;
+    // Normalize pitch-class energy to reduce loudness dependence.
+    for(let i=0;i<12;i++)energy[i]/=total;
+    return {energy,strongest,rms};
+  }
+  const chordTypes=[
+    {name:'',ints:[0,4,7],label:'major'},{name:'m',ints:[0,3,7],label:'minor'},
+    {name:'7',ints:[0,4,7,10],label:'dominant 7'},{name:'maj7',ints:[0,4,7,11],label:'major 7'},
+    {name:'m7',ints:[0,3,7,10],label:'minor 7'},{name:'sus2',ints:[0,2,7],label:'sus2'},
+    {name:'sus4',ints:[0,5,7],label:'sus4'},{name:'dim',ints:[0,3,6],label:'diminished'}
+  ];
+  function rankChords(avg){
+    const out=[];
+    for(let root=0;root<12;root++)for(const type of chordTypes){
+      const inSet=new Set(type.ints.map(x=>(root+x)%12));let score=0,inside=0,outside=0;
+      for(let p=0;p<12;p++){if(inSet.has(p)){score+=avg[p];inside+=avg[p]}else outside+=avg[p]}
+      score=score-.28*outside+(type.ints.length===3?.015:0);
+      out.push({name:names[root]+type.name,score,root,type});
+    }
+    return out.sort((a,b)=>b.score-a.score);
+  }
+  analyzeBtn.addEventListener('click',async()=>{
+    if(!blob)return;analyzeBtn.disabled=true;setStatus('Decoding audio and scanning for pitch content…');
+    try{
+      const decoded=await decodeAudio(await blob.arrayBuffer());const {channel,rate,duration}=decoded;
+      const frameSize=4096, hop=2048, aggregate=new Float64Array(12), frames=[];let strongest=null, active=0;
+      for(let pos=0;pos+frameSize<channel.length;pos+=hop){
+        const slice=channel.subarray(pos,pos+frameSize);const f=analyzeFrame(slice,rate);if(!f)continue;
+        active++;frames.push(f);for(let i=0;i<12;i++)aggregate[i]+=f.energy[i];
+        if(!strongest||f.strongest.mag>strongest.mag)strongest=f.strongest;
+      }
+      if(!active)throw new Error('No clear pitched audio found. Try a louder, cleaner recording.');
+      for(let i=0;i<12;i++)aggregate[i]/=active;
+      const ranked=rankChords(aggregate), top=ranked.slice(0,5);
+      const pitchNames=names.map((n,i)=>({n,v:aggregate[i]})).sort((a,b)=>b.v-a.v);
+      $('pitch').textContent=strongest?names[((strongest.midi%12)+12)%12]:'—';
+      $('noteCount').textContent=String(pitchNames.filter(x=>x.v>.045).length);
+      $('tempo').textContent='—';
+      $('quality').textContent=active>8?'Initial':'Low';
+      $('chords').innerHTML='';
+      top.slice(0,4).forEach(c=>{const el=document.createElement('span');el.className='chord';el.textContent=c.name+' · '+Math.round(c.score*100)+'%';$('chords').appendChild(el)});
+      $('pitchClasses').textContent=pitchNames.filter(x=>x.v>.035).map(x=>x.n+'  '+(x.v*100).toFixed(1)+'%').join('   ·   ')+'\n\nTop chord is a whole-recording candidate, not a time-ordered progression. Confidence is heuristic, not a probability.';
+      setStatus('Analysis complete. These are first-pass candidates; compare them against your recording by ear.');
+    }catch(e){setStatus(e.message||'Analysis failed. Try another recording.')}
+    finally{analyzeBtn.disabled=false}
+  });
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script>
-</body></html>
+</body>
+</html>
