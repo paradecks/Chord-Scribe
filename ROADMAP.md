@@ -65,3 +65,14 @@ This roadmap is a working direction for product discovery and development. Items
 - Preserve original recordings and user corrections.
 - Make privacy and audio handling clear.
 - Build with guitarist feedback and measurable accuracy tests, not feature count alone.
+
+
+## Commercial launch and Early Access (planned)
+
+- Keep the current browser demo free while it remains an experimental prototype.
+- Define paid beta entitlements separately from free demo access.
+- Implement secure hosted checkout and server-side subscription/lifetime entitlement verification before collecting payment.
+- Publish clear billing cadence, renewal, cancellation, refund, privacy and license terms before checkout.
+- Define fair-use limits for any future cloud or AI processing; do not promise unlimited processing with a one-time lifetime payment.
+- Validate each paid feature against the shipped product; never market roadmap goals as existing capabilities.
+- Invite early testers to shape the chord-timeline, project-library and export priorities.
