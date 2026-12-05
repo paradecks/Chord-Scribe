@@ -56,3 +56,18 @@ After deployment, verify:
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md). Roadmap items are planned goals, not claims of existing functionality.
+
+
+## Pricing and launch status
+
+The product site includes a transparent pricing preview for the proposed launch model:
+
+- Free Demo: $0; current prototype access.
+- Planned Early Access: $3.99/month.
+- Planned Early Supporter Lifetime: $39 one-time, proposed limit of the first 100 supporters.
+- Planned Creator: $5.99/month or $49/year.
+- Planned Lifetime: $99 one-time for a defined core software version.
+
+**Important:** These are proposed prices, not active paid offers. The current beta form is an interest form only; it does not charge a card, create a subscription, reserve a license or grant paid entitlements. Do not advertise paid checkout as available until a payment provider, webhook/entitlement handling, cancellation/refund terms, and feature/usage limits have been implemented and tested. Lifetime licenses must exclude unlimited future cloud/AI processing unless those costs are separately funded.
+
+See [PRICING.md](PRICING.md) for the complete proposed tiers, license boundaries and launch checklist.
